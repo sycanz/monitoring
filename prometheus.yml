@@ -9,10 +9,3 @@ scrape_configs:
   - job_name: 'cadvisor'
     static_configs:
       - targets: ['cadvisor:8080']
-
-remote_write:
-  - url: YOUR_GRAFANA_CLOUD_PROMETHEUS_URL
-    basic_auth:
-      username: YOUR_GRAFANA_CLOUD_INSTANCE_ID
-      password_file: /run/secrets/grafana_token
-

@@ -31,9 +31,10 @@ services:
       - monitor-net
     volumes:
       - /:/rootfs:ro
-      - /var/run:/var/run:rw
+      - /var/run:/var/run:ro
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
     deploy:
       resources:
         limits:
@@ -49,8 +50,6 @@ services:
       - monitor-net
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
-    secrets:
-      - grafana_token
     deploy:
       resources:
         limits:
@@ -70,7 +69,3 @@ services:
       resources:
         limits:
           memory: 256M
-
-secrets:
-  grafana_token:
-    file: ./grafana_token.txt
