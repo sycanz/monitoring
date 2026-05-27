@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
     privileged: true
     ports:
-      - "8080:8080"
+      - "50000:8080"
     networks:
       - monitor-net
     volumes:
@@ -39,6 +39,9 @@ services:
       resources:
         limits:
           memory: 256M
+          cpus: '0.50'
+        reservations:
+          cpus: '0.25'
 
   prometheus:
     image: prom/prometheus:latest
@@ -54,6 +57,9 @@ services:
       resources:
         limits:
           memory: 512M
+          cpus: '1.50'
+        reservations:
+          cpus: '0.25'
     command:
       - --config.file=/etc/prometheus/prometheus.yml
 
@@ -69,3 +75,6 @@ services:
       resources:
         limits:
           memory: 256M
+          cpus: '1.50'
+        reservations:
+          cpus: '0.25'
